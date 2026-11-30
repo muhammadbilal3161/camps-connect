@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Event | CampusConnect</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="dashboard-page">
+
+    <header class="site-header">
+        <a class="brand" href="{{ url_for('home') }}">
+            CampusConnect<span>.</span>
+        </a>
+        <nav>
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('events') }}">Events</a>
+        </nav>
+    </header>
+
+    <main class="dashboard-content">
+        <section class="page-heading">
+            <p class="auth-eyebrow">CAMPUS MANAGEMENT</p>
+            <h1>Create an event</h1>
+            <p>Share an upcoming event with your campus community.</p>
+        </section>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="flash {{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <form class="profile-panel event-form"
+              action="{{ url_for('create_event') }}"
+              method="POST">
+            <input type="hidden"
+                   name="csrf_token"
+                   value="{{ csrf_token() }}">
+
+
+            <label for="title">Event title</label>
+            <input id="title" name="title" type="text"
+                   maxlength="150" required>
+
+            <label for="description">Description</label>
+            <textarea id="description" name="description"
+                      rows="5" maxlength="5000" required></textarea>
+
+            <label for="location">Location</label>
+            <input id="location" name="location" type="text"
+                   maxlength="200" required>
+
+            <label for="event_date">Date and time</label>
+            <input id="event_date" name="event_date"
+                   type="datetime-local" required>
+
+            <div class="event-form-actions">
+                <button type="submit" class="btn">
+                    Publish Event
+                </button>
+                <a href="{{ url_for('events') }}" class="back-link">
+                    Cancel
+                </a>
+            </div>
+        </form>
+    </main>
+
+</body>
+</html>

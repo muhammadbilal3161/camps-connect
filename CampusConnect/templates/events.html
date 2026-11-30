@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Events | CampusConnect</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="dashboard-page">
+
+    <header class="site-header">
+        <a class="brand" href="{{ url_for('home') }}">
+            CampusConnect<span>.</span>
+        </a>
+
+        <nav>
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('events') }}">Events</a>
+           <form action="{{ url_for('logout') }}"
+      method="POST"
+      style="display:inline">
+
+    <input type="hidden"
+           name="csrf_token"
+           value="{{ csrf_token() }}">
+
+    <button type="submit" class="btn btn-small">
+        Log out
+    </button>
+</form>
+        </nav>
+    </header>
+
+    <main class="dashboard-content">
+        <section class="page-heading">
+            <p class="auth-eyebrow">CAMPUS LIFE</p>
+            <h1>Campus Events</h1>
+            <p>Discover what's happening around your campus.</p>
+            
+{% if current_user["role"] in ["admin", "faculty"] %}
+    <a href="{{ url_for('create_event') }}" class="btn">
+        + Create Event
+    </a>
+{% endif %}
+
+        </section>
+
+        {% if events %}
+            <section class="dashboard-grid">
+                {% for event in events %}
+                    <article class="profile-panel event-card">
+                        <span class="auth-eyebrow">CAMPUS EVENT</span>
+
+                        <h2>{{ event["title"] }}</h2>
+
+                        <p>{{ event["description"] }}</p>
+
+                        <p>
+                            <strong>Location:</strong>
+                            {{ event["location"] }}
+                        </p>
+
+                        <p>
+                            <strong>Date:</strong>
+                            {{ event["event_date"] }}
+                        </p>
+
+                        <p>
+                            <strong>Organized by:</strong>
+                            {{ event["creator_name"] or "CampusConnect Team" }}
+                        </p>
+                    </article>
+                {% endfor %}
+            </section>
+        {% else %}
+            <section class="profile-panel empty-state">
+                <h2>No events yet</h2>
+                <p>
+                    Campus events will appear here when they are published.
+                </p>
+                <a href="{{ url_for('dashboard') }}" class="btn">
+                    Back to Dashboard
+                </a>
+            </section>
+        {% endif %}
+    </main>
+
+</body>
+</html>

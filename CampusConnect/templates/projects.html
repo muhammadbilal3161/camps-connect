@@ -1,0 +1,167 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Projects | CampusConnect</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="dashboard-page">
+
+    <!-- Navigation Header -->
+    <header class="site-header">
+        <a class="brand" href="{{ url_for('home') }}">
+            CampusConnect<span>.</span>
+        </a>
+
+        <nav>
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('events') }}">Events</a>
+            <a href="{{ url_for('community') }}">Community</a>
+            <a href="{{ url_for('projects') }}" aria-current="page">
+                Projects
+            </a>
+            <a href="{{ url_for('announcements') }}">Announcements</a>
+            <a href="{{ url_for('notifications') }}">Notifications</a>
+        </nav>
+    </header>
+
+    <!-- Main Projects Content -->
+    <main class="dashboard-content">
+
+        <!-- Back Navigation -->
+        <a href="{{ url_for('dashboard') }}"
+           class="btn back-btn">
+            &larr; Back to Dashboard
+        </a>
+
+        <!-- Page Heading -->
+        <section class="page-heading">
+            <p class="auth-eyebrow">LEARN · BUILD · COLLABORATE</p>
+
+            <h1>Campus Projects</h1>
+
+            <p>
+                Discover project ideas, explore technology,
+                and collaborate with fellow students.
+            </p>
+        </section>
+
+        <!-- Welcome Message -->
+        <section class="profile-panel projects-welcome">
+            <h2>Welcome to the Projects Hub!</h2>
+
+            <p>
+                Explore these sample project ideas to get inspiration
+                for your academic projects and teamwork.
+            </p>
+        </section>
+
+        <!-- Project Cards -->
+        <section class="projects-section">
+            <div class="projects-grid">
+
+                <!-- Project 1 -->
+                <article class="profile-panel project-card">
+                    <span class="project-category">Web Development</span>
+
+                    <h2>Campus Lost &amp; Found</h2>
+
+                    <p>
+                        A platform where students can report lost and
+                        found belongings, search for items, and submit
+                        ownership claims.
+                    </p>
+
+                    <div class="project-tags">
+                        <span>Python</span>
+                        <span>Flask</span>
+                        <span>SQLite</span>
+                    </div>
+
+                    <p class="project-status">
+                        <strong>Focus:</strong> Campus utility
+                    </p>
+                </article>
+
+                <!-- Project 2 -->
+                <article class="profile-panel project-card">
+                    <span class="project-category">Education</span>
+
+                    <h2>Student Skill Matcher</h2>
+
+                    <p>
+                        A system that helps students discover teammates
+                        based on their skills, interests, and project
+                        requirements.
+                    </p>
+
+                    <div class="project-tags">
+                        <span>HTML</span>
+                        <span>CSS</span>
+                        <span>JavaScript</span>
+                    </div>
+
+                    <p class="project-status">
+                        <strong>Focus:</strong> Team collaboration
+                    </p>
+                </article>
+
+                <!-- Project 3 -->
+                <article class="profile-panel project-card">
+                    <span class="project-category">Productivity</span>
+
+                    <h2>Campus Event Manager</h2>
+
+                    <p>
+                        A web application for publishing campus events,
+                        sharing updates, and helping students keep track
+                        of college activities.
+                    </p>
+
+                    <div class="project-tags">
+                        <span>Python</span>
+                        <span>Flask</span>
+                        <span>Database</span>
+                    </div>
+
+                    <p class="project-status">
+                        <strong>Focus:</strong> Event management
+                    </p>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Project Collaboration Note -->
+        <section class="profile-panel project-cta">
+            <h2>Have a project idea?</h2>
+
+            <p>
+                Connect with your campus community and find students
+                who share your interests.
+            </p>
+
+            <a href="{{ url_for('community') }}" class="btn">
+                Explore Community
+            </a>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <p>
+            &copy; 2026 CampusConnect. Connecting students,
+            ideas, and opportunities.
+        </p>
+    </footer>
+
+</body>
+</html>

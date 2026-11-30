@@ -1,0 +1,236 @@
+ 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#171822">
+
+    <title>CampusConnect | Your Campus, Connected</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <a href="{{ url_for('home') }}" class="logo">
+            <span class="logo-icon">C</span>
+            CampusConnect
+        </a>
+
+        <nav class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#features">Features</a>
+            <a href="#community">Community</a>
+        </nav>
+
+        <div class="nav-actions">
+            <a href="{{ url_for('login') }}" class="login-link">Log in</a>
+            <a href="{{ url_for('register') }}" class="btn btn-small">
+                Get Started ↗
+            </a>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="hero-content">
+
+                <div class="eyebrow">
+                    <span class="status-dot"></span>
+                    YOUR CAMPUS, ONE CONNECTED SPACE
+                </div>
+
+                <h1>
+                    Campus life,<br>
+                    <span>reimagined.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Discover events, connect with students, find your
+                    community, and turn your college experience into
+                    something extraordinary.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#features" class="btn">
+                        Explore Campus <span>↗</span>
+                    </a>
+
+                    <a href="#community" class="btn btn-outline">
+                        Discover more
+                    </a>
+                </div>
+
+                <div class="hero-note">
+                    <span class="avatar-stack">
+                        <span>👩🏻</span>
+                        <span>👨🏽</span>
+                        <span>👩🏾</span>
+                    </span>
+
+                    <p>
+                        <strong>One campus.</strong>
+                        Endless possibilities.
+                    </p>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="visual-glow"></div>
+
+                <div class="floating-label label-top">
+                    <span class="mini-icon">✦</span>
+                    Find your people
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="card-top">
+                        <div>
+                            <p class="muted">CAMPUS OVERVIEW</p>
+                            <h2>Your campus hub.</h2>
+                        </div>
+                        <span class="online-dot"></span>
+                    </div>
+
+                    <div class="welcome-panel">
+                        <span class="welcome-icon">✳</span>
+                        <div>
+                            <strong>Something exciting awaits.</strong>
+                            <p>Your next campus story starts here.</p>
+                        </div>
+                    </div>
+
+                    <div class="mini-stats">
+                        <div class="stat-card">
+                            <span class="stat-icon purple">✦</span>
+                            <strong>Events</strong>
+                            <p>Discover what's next</p>
+                        </div>
+
+                        <div class="stat-card">
+                            <span class="stat-icon orange">↗</span>
+                            <strong>Community</strong>
+                            <p>Meet your people</p>
+                        </div>
+                    </div>
+
+                    <div class="activity-row">
+                        <div class="activity-icon">◎</div>
+                        <div>
+                            <strong>Campus connections</strong>
+                            <p>Ideas grow better together.</p>
+                        </div>
+                        <span class="activity-arrow">↗</span>
+                    </div>
+                </div>
+
+                <div class="floating-label label-bottom">
+                    <span>✳</span> Ideas happen here
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features" id="features">
+            <div class="section-heading">
+                <p class="eyebrow">EVERYTHING IN ONE PLACE</p>
+                <h2>Make campus life <span>count.</span></h2>
+                <p>Less searching. More connecting. More doing.</p>
+            </div>
+
+            <div class="feature-grid">
+
+                <!-- Campus Events -->
+                <article class="feature-card">
+                    <div class="feature-icon lavender">◷</div>
+
+                    <h3>Campus Events</h3>
+
+                    <p>
+                        Discover workshops, college fests, seminars,
+                        and activities happening on your campus.
+                    </p>
+
+                    <a href="{{ url_for('events') }}"
+                       class="feature-link">
+                        Explore Events ↗
+                    </a>
+                </article>
+
+                <!-- Student Community -->
+                <article class="feature-card">
+                    <div class="feature-icon peach">♧</div>
+
+                    <h3>Student Community</h3>
+
+                    <p>
+                        Meet classmates, share ideas, and connect
+                        with other students.
+                    </p>
+
+                    <a href="{{ url_for('community') }}"
+                       class="feature-link">
+                        Join Community ↗
+                    </a>
+                </article>
+
+                <!-- Project Teams -->
+                <article class="feature-card">
+                    <div class="feature-icon mint">⌘</div>
+
+                    <h3>Project Teams</h3>
+
+                    <p>
+                        Find collaborators, share skills, and build
+                        exciting projects together.
+                    </p>
+
+                    <a href="{{ url_for('projects') }}"
+                       class="feature-link">
+                        Find Project Teams ↗
+                    </a>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Community Banner -->
+        <section class="community-banner" id="community">
+            <div>
+                <p class="eyebrow">
+                    YOUR CAMPUS JOURNEY STARTS HERE
+                </p>
+
+                <h2>
+                    Good things happen<br>
+                    when we connect.
+                </h2>
+            </div>
+
+            <a href="{{ url_for('community') }}"
+               class="btn btn-light">
+                Join the Community ↗
+            </a>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <a href="{{ url_for('home') }}" class="logo">
+            <span class="logo-icon">C</span>
+            CampusConnect
+        </a>
+
+        <p>Designed for students. Built for connection.</p>
+
+        <span>© 2026 CampusConnect</span>
+    </footer>
+
+</body>
+</html>

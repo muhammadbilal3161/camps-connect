@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | CampusConnect</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="dashboard-page">
+    <header class="navbar">
+        <a href="{{ url_for('home') }}" class="logo">
+            <span class="logo-icon">C</span> CampusConnect
+        </a>
+        <span class="role-badge">{{ user["role"]|title }}</span>
+        <form method="POST" action="{{ url_for('logout') }}">
+
+    <input type="hidden"
+           name="csrf_token"
+           value="{{ csrf_token() }}">
+
+    <button type="submit" class="btn btn-small">
+        Log out ↗
+    </button>
+
+</form>
+            
+    </header>
+
+    <main class="dashboard-content">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="flash {{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <p class="eyebrow">YOUR PERSONAL CAMPUS SPACE</p>
+        <h1>Welcome, {{ user["name"] }}!</h1>
+        <p class="auth-description">
+            You're logged in. Your CampusConnect journey starts here.
+        </p>
+
+        <section class="profile-panel">
+            <div class="profile-avatar">
+                {{ user["name"][0]|upper }}
+            </div>
+            <div>
+                <h2>{{ user["name"] }}</h2>
+                <p>{{ user["email"] }}</p>
+                <span class="role-badge">{{ user["role"]|title }} account</span>
+            </div>
+        </section>
+
+        <section class="feature-grid dashboard-grid">
+
+            <!-- Campus Events -->
+            <article class="feature-card">
+                <div class="feature-icon lavender">◷</div>
+                <h3>Campus Events</h3>
+                <p>Discover upcoming campus events and activities.</p>
+                <a href="{{ url_for('events') }}" class="feature-link">
+                    Explore Events ↗
+                </a>
+            </article>
+
+            <!-- Community -->
+            <article class="feature-card">
+                <div class="feature-icon peach">♧</div>
+                <h3>Community</h3>
+                <p>Connect and share ideas with other students.</p>
+                <a href="{{ url_for('community') }}" class="feature-link">
+                    Join Community ↗
+                </a>
+            </article>
+
+            <!-- Notifications -->
+            <article class="feature-card">
+                <div class="feature-icon mint">🔔</div>
+                <h3>Notifications</h3>
+                <p>View your latest campus updates and notifications.</p>
+                <a href="{{ url_for('notifications') }}" class="btn">
+                    Notifications
+                    <span class="notification-count">{{ unread_count }}</span>
+                </a>
+            </article>
+
+            <!-- Announcements -->
+            <article class="feature-card">
+                <div class="feature-icon lavender">📢</div>
+                <h3>Campus Announcements</h3>
+                <p>Read important news and updates from your campus.</p>
+                <a href="{{ url_for('announcements') }}" class="btn">
+                    View Announcements
+                </a>
+            </article>
+
+            <!-- Project Teams -->
+            <article class="feature-card">
+                <div class="feature-icon mint">⌘</div>
+                <h3>Project Teams</h3>
+                <p>Find collaborators for your next project.</p>
+                <a href="{{ url_for('projects') }}" class="btn">
+                    View projects
+                </a>
+            </article>
+
+        </section>
+
+        <a href="{{ url_for('home') }}" class="back-link">
+            ← Return to homepage
+        </a>
+    </main>
+</body>
+</html>

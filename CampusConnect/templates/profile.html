@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile | CampusConnect</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="dashboard-page">
+
+    <header class="site-header">
+        <a class="brand" href="{{ url_for('home') }}">
+            CampusConnect<span>.</span>
+        </a>
+
+        <nav>
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('events') }}">Events</a>
+            <a href="{{ url_for('community') }}">Community</a>
+            <a href="{{ url_for('projects') }}">Projects</a>
+            <a href="{{ url_for('announcements') }}">Announcements</a>
+            <a href="{{ url_for('notifications') }}">Notifications</a>
+        </nav>
+    </header>
+
+    <main class="dashboard-content">
+
+        <a href="{{ url_for('dashboard') }}" class="btn back-btn">
+            &larr; Back to Dashboard
+        </a>
+
+        <section class="page-heading">
+            <p class="auth-eyebrow">YOUR CAMPUS IDENTITY</p>
+            <h1>My Profile</h1>
+            <p>View your personal information and account details.</p>
+        </section>
+
+        <section class="profile-panel">
+
+            <div class="profile-avatar">
+                {{ (user.name[0] if user and user.name else "U")|upper }}
+            </div>
+
+            <h2>{{ user.name if user else "User" }}</h2>
+
+            <p class="project-status">
+                {{ user.role|title if user and user.role else "Student" }}
+            </p>
+
+            <div class="profile-details">
+
+                <div class="profile-detail-item">
+                    <strong>Full Name</strong>
+                    <p>{{ user.name if user else "Not available" }}</p>
+                </div>
+
+                <div class="profile-detail-item">
+                    <strong>Email Address</strong>
+                    <p>{{ user.email if user else "Not available" }}</p>
+                </div>
+
+                <div class="profile-detail-item">
+                    <strong>Account Role</strong>
+                    <p>{{ user.role|title if user and user.role else "Student" }}</p>
+                </div>
+
+            </div>
+
+            <div class="profile-actions">
+                <a href="{{ url_for('dashboard') }}" class="btn">
+                    Go to Dashboard
+                </a>
+
+                <form method="POST" action="{{ url_for('logout') }}">
+                    <input type="hidden" name="csrf_token"
+                           value="{{ csrf_token() }}">
+
+                    <button type="submit" class="btn">
+                        Logout
+                    </button>
+                </form>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>
+            &copy; 2026 CampusConnect. Connecting students,
+            ideas, and opportunities.
+        </p>
+    </footer>
+
+</body>
+</html>

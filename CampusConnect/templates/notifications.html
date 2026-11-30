@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications | CampusConnect</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="dashboard-page">
+
+    <header class="site-header">
+        <a class="brand" href="{{ url_for('home') }}">
+            CampusConnect<span>.</span>
+        </a>
+
+        <nav>
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('events') }}">Events</a>
+            <a href="{{ url_for('notifications') }}">Notifications</a>
+
+            <form action="{{ url_for('logout') }}"
+                  method="POST"
+                  style="display:inline">
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token() }}">
+                <button type="submit" class="btn btn-small">
+                    Log out
+                </button>
+            </form>
+        </nav>
+    </header>
+
+    <main class="dashboard-content">
+        <section class="page-heading">
+            <p class="auth-eyebrow">STAY UPDATED</p>
+            <h1>Notifications</h1>
+            <p>Updates and announcements from your campus.</p>
+        </section>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="flash {{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        {% if notifications %}
+            <section class="notification-list">
+                {% for notification in notifications %}
+                    <article class="profile-panel notification-card
+                        {% if not notification['is_read'] %}unread{% endif %}">
+
+                        <div class="notification-heading">
+                            <h2>{{ notification["title"] }}</h2>
+
+                            {% if not notification["is_read"] %}
+                                <span class="notification-status">
+                                    New
+                                </span>
+                            {% else %}
+                                <span class="notification-read">
+                                    Read
+                                </span>
+                            {% endif %}
+                        </div>
+
+                        <p>{{ notification["message"] }}</p>
+
+                        <small>
+                            {{ notification["created_at"] }}
+                        </small>
+
+                        {% if not notification["is_read"] %}
+                            <form method="POST"
+                                  action="{{ url_for(
+                                      'mark_notification_read',
+                                      notification_id=notification['id']
+                                  ) }}">
+                                <input type="hidden"
+                                       name="csrf_token"
+                                       value="{{ csrf_token() }}">
+                                <button type="submit" class="btn btn-small">
+                                    Mark as read
+                                </button>
+                            </form>
+                        {% endif %}
+                    </article>
+                {% endfor %}
+            </section>
+        {% else %}
+            <section class="profile-panel empty-state">
+                <h2>You're all caught up!</h2>
+                <p>There are no notifications for your account yet.</p>
+                <a href="{{ url_for('events') }}" class="btn">
+                    Explore Campus Events
+                </a>
+            </section>
+        {% endif %}
+    </main>
+
+</body>
+</html>

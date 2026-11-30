@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Publish Announcement | CampusConnect</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="dashboard-page">
+
+    <header class="site-header">
+        <a class="brand" href="{{ url_for('home') }}">
+            CampusConnect<span>.</span>
+        </a>
+        <nav>
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('announcements') }}">Announcements</a>
+        </nav>
+    </header>
+
+    <main class="dashboard-content">
+        <section class="page-heading">
+            <p class="auth-eyebrow">CAMPUS MANAGEMENT</p>
+            <h1>Publish Announcement</h1>
+            <p>Share important information with students and faculty.</p>
+        </section>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="flash {{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <form class="profile-panel event-form"
+              action="{{ url_for('create_announcement') }}"
+              method="POST">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <label for="title">Announcement title</label>
+            <input id="title" name="title" type="text"
+                   maxlength="200" required>
+
+            <label for="content">Announcement details</label>
+            <textarea id="content" name="content"
+                      rows="7" maxlength="10000" required></textarea>
+
+            <div class="event-form-actions">
+                <button type="submit" class="btn">
+                    Publish Announcement
+                </button>
+                <a href="{{ url_for('announcements') }}" class="back-link">
+                    Cancel
+                </a>
+            </div>
+        </form>
+    </main>
+
+</body>
+</html>

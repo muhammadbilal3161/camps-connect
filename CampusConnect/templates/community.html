@@ -1,0 +1,162 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Community | CampusConnect</title>
+
+   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="dashboard-page">
+
+    <!-- Navigation Header -->
+    <header class="site-header">
+        <a class="brand" href="{{ url_for('home') }}">
+            CampusConnect<span>.</span>
+        </a>
+
+        <nav>
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('events') }}">Events</a>
+            <a href="{{ url_for('community') }}" aria-current="page">
+                Community
+            </a>
+            <a href="{{ url_for('projects') }}">Projects</a>
+            <a href="{{ url_for('announcements') }}">Announcements</a>
+            <a href="{{ url_for('notifications') }}">Notifications</a>
+            <form action="{{ url_for('logout') }}"
+      method="POST"
+      style="display:inline">
+
+    <input type="hidden"
+           name="csrf_token"
+           value="{{ csrf_token() }}">
+
+    <button type="submit" class="btn btn-small">
+        Log out
+    </button>
+</form>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="dashboard-content">
+
+        <!-- Back Button -->
+        <a href="{{ url_for('dashboard') }}"
+           class="btn back-btn">
+            &larr; Back to Dashboard
+        </a>
+
+        <!-- Page Heading -->
+        <section class="page-heading">
+            <p class="auth-eyebrow">CONNECT · SHARE · GROW</p>
+
+            <h1>Campus Community</h1>
+
+            <p>
+                Connect with fellow students, discover opportunities,
+                share ideas, and grow together.
+            </p>
+        </section>
+
+        <!-- Welcome Panel -->
+        <section class="profile-panel community-welcome">
+            <span class="auth-eyebrow">WELCOME TO OUR COMMUNITY</span>
+
+            <h2>Great things happen when we work together.</h2>
+
+            <p>
+                CampusConnect brings students together to explore ideas,
+                collaborate on projects, and participate in campus life.
+            </p>
+        </section>
+
+        <!-- Community Features -->
+        <section class="community-grid">
+
+            <!-- Collaboration -->
+            <article class="profile-panel community-card">
+                <div class="community-icon" aria-hidden="true">
+                    <span>🤝</span>
+                </div>
+
+                <h2>Find Collaborators</h2>
+
+                <p>
+                    Connect with students who share your interests
+                    and work together on academic ideas.
+                </p>
+
+                <a href="{{ url_for('projects') }}" class="btn">
+                    Explore Projects
+                </a>
+            </article>
+
+            <!-- Campus Events -->
+            <article class="profile-panel community-card">
+                <div class="community-icon" aria-hidden="true">
+                    <span>📅</span>
+                </div>
+
+                <h2>Campus Activities</h2>
+
+                <p>
+                    Discover college activities, upcoming events,
+                    and opportunities to participate on campus.
+                </p>
+
+                <a href="{{ url_for('events') }}" class="btn">
+                    View Events
+                </a>
+            </article>
+
+            <!-- Announcements -->
+            <article class="profile-panel community-card">
+                <div class="community-icon" aria-hidden="true">
+                    <span>📢</span>
+                </div>
+
+                <h2>Campus Updates</h2>
+
+                <p>
+                    Stay informed about important college news,
+                    notices, and announcements.
+                </p>
+
+                <a href="{{ url_for('announcements') }}" class="btn">
+                    View Announcements
+                </a>
+            </article>
+
+        </section>
+
+        <!-- Community Guidelines -->
+        <section class="profile-panel community-guidelines">
+            <p class="auth-eyebrow">OUR COMMUNITY VALUES</p>
+
+            <h2>Make our campus community better</h2>
+
+            <ul>
+                <li>Respect every student and their ideas.</li>
+                <li>Share helpful and accurate information.</li>
+                <li>Collaborate and support one another.</li>
+                <li>Keep communication friendly and appropriate.</li>
+            </ul>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <p>
+            &copy; 2026 CampusConnect.
+            Connecting students, ideas, and opportunities.
+        </p>
+    </footer>
+
+</body>
+</html>
